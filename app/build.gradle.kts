@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
     testImplementation(libs.junit)
+    testImplementation(libs.junit.jupiter)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -68,4 +69,8 @@ dependencies {
     ksp(libs.hilt.compiler)
     ksp(libs.room.compiler)
     implementation(libs.glide)
+
+    // Unit testing
+    testImplementation(libs.mockk)
+    testImplementation(libs.coroutines.test)
 }
