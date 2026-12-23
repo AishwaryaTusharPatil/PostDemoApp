@@ -1,6 +1,6 @@
+
 package com.example.postdemoapp.presentation.login
 
-import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,9 +24,7 @@ class LoginViewModel : ViewModel() {
         email: String = _uiState.value.email,
         password: String = _uiState.value.password
     ) {
-        val isEmailValid = Patterns.EMAIL_ADDRESS
-            .matcher(email.trim())
-            .matches()
+        val isEmailValid = isValidEmail(email)
 
         val isPasswordValid = password.length in 8..15
 
@@ -43,7 +41,16 @@ class LoginViewModel : ViewModel() {
         }
     }
 
+    private fun isValidEmail(email: String): Boolean {
+        return EMAIL_REGEX.matches(email.trim())
+    }
+
     fun onLoginClicked() {
         // Authentication will be implemented later.
+    }
+
+    companion object {
+        private val EMAIL_REGEX =
+            Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
     }
 }

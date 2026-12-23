@@ -14,16 +14,6 @@ fun PostEntity.toDomain(): Post {
     )
 }
 
-fun Post.toEntity(): PostEntity {
-    return PostEntity(
-        userId = userId,
-        id = id,
-        title = title,
-        body = body,
-        isFavorite = isFavorite
-    )
-}
-
 fun PostDto.toEntity(): PostEntity {
     return PostEntity(
         userId = userId,

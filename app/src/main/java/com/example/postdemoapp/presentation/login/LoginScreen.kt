@@ -53,7 +53,7 @@ fun LoginScreen(
             enabled = uiState.isSubmitEnabled,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Login")
+            Text("Submit")
         }
     }
 }
